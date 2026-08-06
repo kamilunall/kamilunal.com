@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilgisayar Donanım Arıza Tespiti - Kamil Ünal</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AOS CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #00aced;
+      --dark-bg: #111;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1e1e24;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      background: rgba(0, 0, 0, 0.9) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .navbar-brand { font-weight: 700; color: #fff !important; }
+    .nav-link { color: #ccc !important; transition: 0.3s; }
+    .nav-link:hover { color: var(--primary-color) !important; }
+
+    /* --- MAKALE ALANI --- */
+    .article-container {
+      margin-top: 120px;
+      margin-bottom: 60px;
+    }
+
+    .glass-article {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .article-title {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .article-meta {
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 15px;
+    }
+
+    .article-content h3 {
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    .info-note {
+      background: rgba(0, 172, 237, 0.1);
+      border-left: 4px solid var(--primary-color);
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+      color: #fff;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      border-radius: 50px;
+      padding: 8px 25px;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-color);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 172, 237, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <i class="fa-solid fa-code me-2"></i> Kamil Ünal
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../index.html#home">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#services">Hizmetler</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#projects">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../blog.html">Bilgisayar Bilgileri</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#contact">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Makale Alanı -->
+  <div class="container article-container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9" data-aos="fade-up">
+        
+        <div class="glass-article">
+          <a href="../blog.html" class="btn-back mb-4"><i class="fa-solid fa-arrow-left"></i> Listeye Dön</a>
+          
+          <h1 class="article-title">Bilgisayar Donanım Arıza Tespiti</h1>
+          
+          <div class="article-meta">
+            <span><i class="fa-regular fa-calendar me-1"></i> Haziran 2026</span> | 
+            <span><i class="fa-regular fa-user me-1"></i> Kamil Ünal</span> | 
+            <span><i class="fa-solid fa-tags ms-2 me-1"></i> Donanım, Arıza Tespit</span>
+          </div>
+          
+          <div class="article-content">
+            <p>Bir bilgisayar tamamen sustuğunda ya da fanlar döndüğü halde ekrana görüntü vermediğinde panik yapmaya gerek yoktur. Donanımsal arızaların çok büyük bir kısmı, mantıklı ve adım adım uygulanan bir eliminasyon (eleme) yöntemiyle dakikalar içinde tespit edilebilir. İşte en sık karşılaşılan senaryolar ve teknik müdahale adımları:</p>
+            
+            <h3>1. Cihaz Hiç Tepki Vermiyor (Tetik Almıyor)</h3>
+            <p>Güç düğmesine bastığınızda fanlar dahil hiçbir hareket yoksa, sorun elektrik besleme hattındadır:</p>
+            <ul>
+              <li><strong>Masaüstü (PC):</strong> Güç kaynağının (PSU) arkasındaki I/O anahtarının açık olduğundan emin olun. Anakart üzerindeki 24-Pin ve CPU besleme kablolarını söküp tekrar takın. Gerekirse PSU'yu harici olarak tetikleyip (yeşil ve siyah pinleri kısa devre ederek) çalışıp çalışmadığını voltaj ölçerle kontrol edin.</li>
+              <li><strong>Laptop:</strong> Şarj adaptörünün çıkış voltajını ölçün. Bataryayı söküp sadece adaptörle tetiklemeyi deneyin. Şarj soketinde fiziksel bir kırık veya temassızlık olup olmadığını inceleyin.</li>
+            </ul>
+
+            <div class="info-note">
+              <strong>💡 Teknisyen Notu:</strong> Hem laptoplarda hem de masaüstü bilgisayarlarda en çok gözden kaçan durumlardan biri anakart üzerindeki kısa devrelerdir. USB portlarının içindeki pinlerin eğilerek birbirine değmesi bile cihazın korumaya geçmesine ve hiç tetik almamasına neden olur.
+            </div>
+
+            <h3>2. Fanlar Dönüyor Ama Ekrana Görüntü Gelmiyor</h3>
+            <p>Bilgisayar çalışıyor, ışıklar yanıyor ama ekranda sinyal yoksa ilk şüpheli her zaman <strong>RAM (Bellek)</strong> modülleridir.</p>
+            <ul>
+              <li>RAM'leri yuvalarından sökün, sarı renkli pin uçlarını temiz bir silgi yardımıyla hafifçe temizleyip statik elektriğini alın.</li>
+              <li>Eğer çift RAM kullanıyorsanız, modülleri tek tek ve farklı slotlarda (yuvalarda) kombinasyonlar halinde deneyerek arızalı slotu veya RAM'i deşifre edin.</li>
+              <li><strong>BIOS Sıfırlama (Clear CMOS):</strong> Anakart üzerindeki BIOS pilini sökün, sistemin elektriğini tamamen kesip güç butonuna 10-15 saniye basılı tutarak statik elektriği boşaltın. 5 dakika sonra pili geri takıp cihazı başlatın.</li>
+            </ul>
+
+            <h3>3. Bilgisayar Açıldıktan Kısa Süre Sonra Kapanıyor veya Reset Atıyor</h3>
+            <p>Sistem yük altına girdiğinde ya da açılış logosundan hemen sonra aniden kapanıyorsa arıza genellikle <strong>aşırı ısınma (Overheating)</strong> kaynaklıdır.</p>
+            <ul>
+              <li>İşlemci (CPU) fanının ayaklarının anakarta tam oturduğundan ve döndüğünden emin olun.</li>
+              <li>Kuruyan, özelliğini yitiren termal macunu temizleyerek kaliteli bir macunla yenileyin.</li>
+              <li>Güç kaynağının (PSU) watt değerinin, sistemdeki ekran kartı ve işlemcinin çektiği gücü karşılayıp karşılamadığını kontrol edin. Yetersiz güç, ani kapanmalara yol açar.</li>
+            </ul>
+
+            <p>Donanım tamirinde altın kural: En karmaşık parçadan değil, en basit kablo ve bağlantı noktasından kontrole başlamaktır.</p>
+          </div>
+          
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center text-white-50" style="border-top: 1px solid var(--glass-border);">
+    <div class="container">
+      <small>&copy; 2026 Kamil Ünal. Tüm hakları saklıdır.</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS ve AOS Animasyon -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init({ duration: 800, once: true });</script>
+</body>
+</html>
