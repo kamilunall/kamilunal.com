@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temel Network ve IP Yapılandırması - Kamil Ünal</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #00aced;
+      --dark-bg: #111;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --code-bg: #1e1e24;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* --- NAVBAR --- */
+    .navbar {
+      background: rgba(0, 0, 0, 0.9) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .navbar-brand { font-weight: 700; color: #fff !important; }
+    .nav-link { color: #ccc !important; transition: 0.3s; }
+    .nav-link:hover { color: var(--primary-color) !important; }
+
+    /* --- MAKALE ALANI --- */
+    .article-container {
+      margin-top: 120px;
+      margin-bottom: 60px;
+    }
+
+    .glass-article {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .article-title {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .article-meta {
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 15px;
+    }
+
+    .article-content h3 {
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border-left: 4px solid var(--primary-color);
+      padding: 15px;
+      border-radius: 8px;
+      color: #00ff66;
+      font-family: 'Consolas', 'Courier New', monospace;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    code {
+      color: #ff79c6;
+      font-family: 'Consolas', monospace;
+      background: rgba(255,255,255,0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre code {
+      color: inherit;
+      background: none;
+      padding: 0;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      border-radius: 50px;
+      padding: 8px 25px;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-color);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 172, 237, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <i class="fa-solid fa-code me-2"></i> Kamil Ünal
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../index.html#home">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#services">Hizmetler</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#projects">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link active" href="../blog.html">Bilgisayar Bilgileri</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#contact">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container article-container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9" data-aos="fade-up">
+        
+        <div class="glass-article">
+          <a href="../blog.html" class="btn-back mb-4"><i class="fa-solid fa-arrow-left"></i> Listeye Dön</a>
+          
+          <h1 class="article-title">Temel Network ve IP Yapılandırması</h1>
+          
+          <div class="article-meta">
+            <span><i class="fa-regular fa-calendar me-1"></i> Haziran 2026</span> | 
+            <span><i class="fa-regular fa-user me-1"></i> Kamil Ünal</span> | 
+            <span><i class="fa-solid fa-tags ms-2 me-1"></i> Network, Altyapı</span>
+          </div>
+          
+          <div class="article-content">
+            <p>İster bir yerel ağ kurun, ister uzak sunucularla çalışın; network sistemlerinin çalışma mantığını anlamak, sorunları hızlıca çözmenin anahtarıdır. Bu yazıda, ağ teknolojilerinin en temel taşları olan IP, Subnet Mask, Gateway ve DNS kavramlarını inceliyoruz.</p>
+            
+            <h3>1. IP Adresi Nedir? (Lokal ve Dış IP)</h3>
+            <p>IP (Internet Protocol) adresi, bir ağa bağlı cihazların birbirini tanımak ve haberleşmek için kullandığı benzersiz kimlik numarasıdır. Günümüzde yaygın olarak IPv4 (örn: <code>192.168.1.50</code>) yapısı kullanılır.</p>
+            <ul>
+              <li><strong>Lokal (İç) IP:</strong> Ev veya iş yerindeki modeme bağlı cihazların kendi aralarında haberleşmek için aldığı IP'dir (Genelde <code>192.168.x.x</code> ile başlar).</li>
+              <li><strong>Dış (Kamusal) IP:</strong> İnternet servis sağlayıcınız tarafından modeminize atanan ve dünyaya açıldığınız tekil adrestir.</li>
+            </ul>
+
+            <h3>2. Subnet Mask (Alt Ağ Maskesi) Ne İşe Yarar?</h3>
+            <p>Bir cihazın hangi ağ segmentinde yer aldığını belirler. En sık karşılaşılan alt ağ maskesi <code>255.255.255.0</code>'dır. Bu maske, ağdaki ilk üç hanenin sabit kalması gerektiğini, sadece son hanenin (cihazların) değişebileceğini söyler. Yani <code>192.168.1.10</code> ile <code>192.168.1.20</code> aynı ağdadır ve switch üzerinden doğrudan konuşabilir.</p>
+
+            <h3>3. Varsayılan Ağ Geçidi (Default Gateway)</h3>
+            <p>Lokal ağdaki cihazların, kendi ağları dışındaki bir yere (örneğin Google'a veya başka bir sunucuya) gitmek istediklerinde uğramak zorunda oldukları kapıdır. Ev ve küçük ofis ağlarında ağ geçidi, modemin lokal IP adresidir:</p>
+            <pre><code>Varsayılan Ağ Geçidi: 192.168.1.1</code></pre>
+
+            <h3>4. DNS (Domain Name System) Mantığı</h3>
+            <p>Bilgisayarlar web sitelerine bağlanırken alan adlarını (kamilunal.com) değil, IP adreslerini anlar. DNS, internetin telefon rehberidir. Siz tarayıcıya ismi yazarsınız, DNS sunucusu size o sitenin IP'sini döndürür.</p>
+            <p>Sıkça kullanılan kararlı ve hızlı DNS adresleri:</p>
+            <pre><code>Google DNS:  8.8.8.8  /  8.8.4.4
+Cloudflare:  1.1.1.1  /  1.0.0.1</code></pre>
+
+            <h3>5. Temel Ağ Test Komutları</h3>
+            <p>Ağda bir kopukluk veya sunucuya erişim sorunu olduğunda terminalden ya da komut satırından (CMD) şu komutlarla arıza tespiti yapabilirsiniz:</p>
+            <pre><code>ping 8.8.8.8             # Karşı sunucuya paket gönderip erişimi test eder
+traceroute google.com   # Paketlerin hangi router'lardan geçtiğini listeler (Windows'ta: tracert)</code></pre>
+
+            <p>Doğru yapılandırılmış bir ağ, web sistemlerinin ve yerel donanımların stabil çalışmasının en büyük güvencesidir.</p>
+          </div>
+          
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-4 text-center text-white-50" style="border-top: 1px solid var(--glass-border);">
+    <div class="container">
+      <small>&copy; 2026 Kamil Ünal. Tüm hakları saklıdır.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init({ duration: 800, once: true });</script>
+</body>
+</html>
