@@ -1,514 +1,351 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kamil Ünal - Web Hizmetleri & Projeler</title>
-  
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- AOS CSS (Animasyonlar) -->
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  
-  <style>
-    /* --- GENEL AYARLAR --- */
-    :root {
-      --primary-color: #00aced; /* Mavi tonun */
-      --dark-bg: #111;
-      --glass-bg: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.1);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamil Ünal – Web, Yazılım & BT Çözümleri</title>
+<meta name="description" content="Kamil Ünal: Mersin ve Adana'dan işletmelere web sitesi, QR menü, teknik destek, ağ ve kamera kurulumu, sunucu yönetimi ve drone çekimi.">
+<meta property="og:title" content="Kamil Ünal – Web, Yazılım & BT Çözümleri">
+<meta property="og:description" content="İşletmenizin bilgisayarından sitesine, kamerasından sunucusuna kadar tek muhatap.">
+<meta property="og:url" content="https://kamilunal.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:#a9a9a9; --line:#2a2a2a; --card:#0d0d0d;
+    --accent:#de5c36; --mint:#a4d2d0; --mint-ink:#006a64;
+  }
+  [data-theme="light"]{
+    --bg:#f7f5f2; --fg:#0b0b0b; --muted:#555; --line:#d9d6d0; --card:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-    html {
-      scroll-behavior: smooth;
-    }
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:32px;height:72px}
+  .logo{font-weight:900;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+  nav{display:flex;gap:26px;flex:1}
+  nav a{font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+  nav a:hover,nav a.on{color:var(--accent);opacity:1}
+  .tools{display:flex;gap:6px;align-items:center}
+  .seg{display:flex;border:1px solid var(--line)}
+  .seg button{background:none;border:0;color:var(--muted);font:800 11px Inter;letter-spacing:.08em;padding:6px 9px;cursor:pointer;text-transform:uppercase}
+  .seg button.on{background:var(--fg);color:var(--bg)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);font:900 13px Inter;padding:8px 12px;cursor:pointer}
 
-    body {
-      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
-      color: #e0e0e0;
-      font-family: 'Segoe UI', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+  /* Hero */
+  .hero{padding:96px 0 80px;display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:end}
+  .kicker{color:var(--mint);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+  h1{font-weight:900;font-size:clamp(42px,6.4vw,86px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+  h1 em,h2 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:19px;color:var(--muted);max-width:560px;margin:28px 0 36px}
+  .lead strong{color:var(--fg);font-weight:700}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.09em;text-transform:uppercase;padding:16px 22px;border:2px solid transparent;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-mint{background:var(--mint);color:var(--mint-ink)}
+  .btn-line{border-color:var(--fg)}
+  .btn-accent{background:var(--accent);color:#fff}
 
-    /* --- NAVBAR --- */
-    .navbar {
-      background: rgba(0, 0, 0, 0.9) !important;
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--glass-border);
-    }
-    
-    .navbar-brand {
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #fff !important;
-    }
+  .side{display:flex;flex-direction:column;gap:18px}
+  .avail{border:1px solid var(--line);padding:26px;background:var(--card)}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #1f6d3a;color:#7fe0a0;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;margin-bottom:16px}
+  .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc78;box-shadow:0 0 0 0 #3ddc78;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,120,.6)}70%{box-shadow:0 0 0 8px rgba(61,220,120,0)}100%{box-shadow:0 0 0 0 rgba(61,220,120,0)}}
+  .avail h3{font-weight:900;font-size:22px;text-transform:uppercase;line-height:1.15;margin-bottom:10px}
+  .avail p{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+  .stat{padding:18px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-weight:900;font-size:30px;line-height:1}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 
-    .nav-link {
-      color: #ccc !important;
-      transition: 0.3s;
-    }
-    
-    .nav-link:hover, .nav-link.active {
-      color: var(--primary-color) !important;
-    }
+  /* Sections */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+  .num{color:var(--accent);font-weight:900;font-size:14px;letter-spacing:.12em;margin-bottom:10px}
+  h2{font-weight:900;font-size:clamp(30px,4vw,52px);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);max-width:420px}
 
-    /* --- ORTAK KART TASARIMI (GLASSMORPHISM) --- */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--bg);padding:32px;cursor:pointer;transition:background .2s;position:relative}
+  .svc:hover{background:var(--card)}
+  .svc .ix{font-weight:900;color:var(--muted);font-size:13px;letter-spacing:.1em}
+  .svc h3{font-weight:900;font-size:22px;text-transform:uppercase;line-height:1.1;margin:14px 0 12px}
+  .svc p{color:var(--muted);font-size:15px}
+  .svc ul{list-style:none;margin-top:16px;display:none}
+  .svc.open ul{display:block}
+  .svc li{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+  .svc li::before{content:"✦ ";color:var(--accent)}
+  .svc .plus{position:absolute;top:28px;right:28px;font-weight:900;font-size:22px;color:var(--accent);transition:transform .2s}
+  .svc.open .plus{transform:rotate(45deg)}
+  .svc.new h3::after{content:"YENİ";font-size:10px;letter-spacing:.1em;background:var(--accent);color:#fff;padding:3px 6px;margin-left:10px;vertical-align:middle}
+  .hint{color:var(--muted);font-size:13px;margin-top:16px}
 
-    .glass-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 172, 237, 0.15);
-      border-color: rgba(0, 172, 237, 0.3);
-    }
+  /* Projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .proj{border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;gap:14px;background:var(--card);transition:border-color .2s}
+  .proj:hover{border-color:var(--accent)}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;color:var(--muted)}
+  .tag.c{border-color:var(--mint);color:var(--mint)}
+  .proj h3{font-weight:900;font-size:26px;letter-spacing:-.01em}
+  .proj dl{display:grid;grid-template-columns:90px 1fr;gap:8px 14px;font-size:15px}
+  .proj dt{color:var(--muted);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding-top:4px}
+  .proj .go{margin-top:auto;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .more{margin-top:28px;text-align:center}
 
-    /* --- HERO BÖLÜMÜ --- */
-    .hero-section {
-      padding: 120px 0 80px;
-      text-align: center;
-    }
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{border-top:3px solid var(--fg);padding-top:20px}
+  .step:nth-child(4){border-color:var(--accent)}
+  .step b{font-weight:900;font-size:44px;line-height:1;color:var(--line)}
+  .step h3{font-weight:900;text-transform:uppercase;font-size:18px;margin:10px 0 8px}
+  .step p{color:var(--muted);font-size:15px}
 
-    .icon-box {
-      font-size: 50px;
-      color: var(--primary-color);
-      margin-bottom: 20px;
-      animation: float 3s infinite ease-in-out;
-    }
+  /* CTA */
+  .cta{text-align:left;padding:110px 0}
+  .cta h2{font-size:clamp(40px,7vw,96px);margin-bottom:28px}
+  .contact-row{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;color:var(--muted);font-weight:700}
+  .contact-row a:hover{color:var(--fg)}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-    .btn-custom {
-      background: var(--primary-color);
-      color: #fff;
-      border-radius: 50px;
-      padding: 10px 30px;
-      font-weight: 600;
-      border: none;
-      transition: 0.3s;
-    }
-
-    .btn-custom:hover {
-      background: #0084b4;
-      color: #fff;
-      box-shadow: 0 0 15px rgba(0, 172, 237, 0.5);
-    }
-
-    /* --- BAŞLIKLAR --- */
-    .section-title {
-      font-weight: 700;
-      color: var(--primary-color);
-      margin-bottom: 40px;
-      position: relative;
-      display: inline-block;
-    }
-    
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 50%;
-      height: 3px;
-      background: var(--primary-color);
-      margin: 10px auto 0;
-      border-radius: 2px;
-    }
-
-    /* --- HİZMETLER LİSTESİ --- */
-    .service-list {
-      list-style: none;
-      padding: 0;
-    }
-    .service-list li {
-      margin-bottom: 15px;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-    }
-    .service-list li i {
-      color: var(--primary-color);
-      margin-right: 15px;
-      font-size: 1.2rem;
-      width: 25px;
-      text-align: center;
-    }
-
-    /* --- PROJELER --- */
-    .project-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 15px;
-    }
-    
-    .site-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #fff;
-      padding: 2px;
-      flex-shrink: 0;
-    }
-
-    .project-title {
-      color: var(--primary-color);
-      margin: 0;
-      font-weight: 600;
-      font-size: 1.1rem;
-      word-break: break-word; /* Uzun domainleri kırar */
-    }
-    
-    .card-text {
-      flex-grow: 1; /* Metni alanı dolduracak şekilde uzatır */
-      font-size: 0.95rem;
-      color: #ccc;
-    }
-
-    .project-link {
-      text-decoration: none;
-      color: #fff;
-      font-size: 0.9rem;
-      display: inline-block;
-      margin-top: auto; /* Linki en alta iter */
-      border-bottom: 1px solid var(--primary-color);
-      padding-bottom: 2px;
-      transition: 0.2s;
-      width: fit-content;
-    }
-    
-    .project-link:hover {
-      color: var(--primary-color);
-    }
-
-    /* --- İLETİŞİM --- */
-    .contact-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.05);
-      color: #fff;
-      padding: 15px;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: 0.3s;
-      border: 1px solid transparent;
-    }
-    .contact-btn:hover {
-      background: rgba(0, 172, 237, 0.1);
-      border-color: var(--primary-color);
-      color: var(--primary-color);
-    }
-
-    @media (max-width: 768px) {
-      .hero-section { padding-top: 100px; }
-      .section-title { font-size: 1.5rem; }
-    }
-  </style>
+  /* Responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:64px}
+    .services{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--line)}
+    nav.show{display:flex}
+    .menu-btn{display:block;margin-left:auto}
+    .bar{gap:12px}
+    .services,.projects,.steps{grid-template-columns:1fr}
+    .proj dl{grid-template-columns:1fr}
+  }
+</style>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100">
+<body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand" href="#">
-        <i class="fa-solid fa-code me-2"></i> Kamil Ünal
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-<ul class="navbar-nav">
-  <li class="nav-item"><a class="nav-link" href="#home">Ana Sayfa</a></li>
-  <li class="nav-item"><a class="nav-link" href="#services">Hizmetler</a></li>
-  <li class="nav-item"><a class="nav-link" href="#projects">Projeler</a></li>
-  <li class="nav-item"><a class="nav-link" href="blog.html">Bilgisayar Bilgileri</a></li> <li class="nav-item"><a class="nav-link" href="#contact">İletişim</a></li>
-</ul>
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo">Kamil Ünal</a>
+    <nav id="nav">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#projeler">Projeler</a>
+      <a href="hakkimda.html">Hakkımda</a>
+      <a href="cv.html">CV</a>
+      <a href="blog.html">Blog</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="tools">
+      <div class="seg" title="Dil">
+        <button class="on">TR</button>
+        <button title="Yakında">EN</button>
+      </div>
+      <div class="seg" title="Görünüm">
+        <button id="t-dark" class="on">Koyu</button>
+        <button id="t-light">Açık</button>
       </div>
     </div>
-  </nav>
+    <button class="menu-btn" id="menuBtn">MENÜ</button>
+  </div>
+</header>
 
-  <!-- Bölüm 1: Ana Sayfa (Hero) -->
-  <section id="home" class="hero-section">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8" data-aos="zoom-in">
-          <div class="icon-box"><i class="fa-solid fa-laptop-code"></i></div>
-          <h1 class="display-4 fw-bold mb-3">Merhaba, ben Kamil Ünal</h1>
-          <p class="lead text-white-50 mb-4">
-            Web sitesi, e-ticaret, restoran sipariş sistemi, QR menü ve teknik destek konularında <span class="text-white fw-bold">freelance</span> çözümler üretiyorum.
-          </p>
-          <div class="d-flex justify-content-center gap-3">
-            <a href="#projects" class="btn btn-custom">Projelerimi Gör</a>
-            <a href="#contact" class="btn btn-outline-light rounded-pill px-4">İletişime Geç</a>
-          </div>
-        </div>
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Kamil Ünal · Mersin / Adana</p>
+      <h1>Web, yazılım<br>& BT <em>çözümleri.</em></h1>
+      <p class="lead">Bir işletmenin bilgisayarından sitesine, kamerasından sunucusuna kadar teknik ne gerekiyorsa <strong>tek muhatap</strong>. 2018'den beri web siteleri kuruyor, 2021'den beri İsviçre'deki restoranlara uzaktan BT desteği veriyorum.</p>
+      <div class="btns">
+        <a href="#projeler" class="btn btn-mint">▤ Projeleri gör</a>
+        <a href="https://wa.me/905372799805" class="btn btn-line">WhatsApp'tan yaz →</a>
       </div>
     </div>
-  </section>
 
-  <!-- Bölüm 2: Hizmetler -->
-  <section id="services" class="py-5">
-    <div class="container">
-      <div class="text-center" data-aos="fade-up">
-        <h2 class="section-title">Neler Yapıyorum?</h2>
+    <aside class="side">
+      <div class="avail">
+        <span class="pill">Yeni projelere açığım</span>
+        <h3>Site mi lazım,<br>sorun mu var?</h3>
+        <p>Ne istediğini kısaca yaz, aynı gün içinde ne yapılabileceğini ve yaklaşık maliyetini söyleyeyim.</p>
+        <a href="#iletisim" class="btn btn-accent">İletişime geç</a>
       </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
-          <div class="glass-card">
-            <ul class="service-list mb-0">
-              <li><i class="fa-solid fa-globe"></i> Web Sitesi Tasarımı (WordPress)</li>
-              <li><i class="fa-solid fa-utensils"></i> Restoran Sipariş Web Sistemleri</li>
-              <li><i class="fa-solid fa-qrcode"></i> QR Menü Sistemleri</li>
-              <li><i class="fa-solid fa-cart-shopping"></i> E-Ticaret Çözümleri</li>
-              <li><i class="fa-solid fa-server"></i> Domain & Hosting Yönetimi</li>
-              <li><i class="fa-solid fa-headset"></i> Teknik Destek</li>
-            </ul>
-          </div>
-        </div>
+      <div class="stats">
+        <div class="stat"><b>2018</b><span>İlk site</span></div>
+        <div class="stat"><b>10+</b><span>Yayında site</span></div>
+        <div class="stat"><b>3</b><span>Ülke</span></div>
       </div>
-    </div>
-  </section>
+    </aside>
+  </div>
 
-  <!-- Bölüm 3: Projeler -->
-  <section id="projects" class="py-5">
-    <div class="container">
-      <div class="text-center mb-5" data-aos="fade-down">
-        <h2 class="section-title">Referans Projelerim</h2>
-        <p class="text-white-50">Geliştirdiğim web siteleri ve sistemler</p>
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="num">01 — Hizmetler</p>
+          <h2>Neler <em>yapıyorum?</em></h2>
+        </div>
+        <p>Web'den sahaya, tek seferlik işten aylık bakıma. Ayrıntıları görmek için bir alana tıkla.</p>
       </div>
-      
-      <div class="row g-4">
-        
-        <!-- 1. sefkursunrestoran.com -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=sefkursunrestoran.com" alt="icon" class="site-icon">
-              <h5 class="project-title">sefkursunrestoran.com</h5>
-            </div>
-            <p class="card-text">Türkiye'de faaliyet gösteren bir restoran için Online Sipariş Sitesi.</p>
-            <a href="https://sefkursunrestoran.com" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
+
+      <div class="services">
+        <div class="svc"><span class="plus">+</span><span class="ix">01</span>
+          <h3>Web siteleri</h3>
+          <p>Hızlı, mobil uyumlu tanıtım ve kurumsal siteler.</p>
+          <ul><li>Tanıtım ve kurumsal siteler</li><li>Otel, restoran, okul siteleri</li><li>Çok dilli yapı (TR, EN, RU, DE)</li><li>Rezervasyon ve iletişim formları</li><li>Hosting ücreti olmayan statik siteler</li></ul>
         </div>
-
-        <!-- 2. vivio.ch -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=vivio.ch" alt="icon" class="site-icon">
-              <h5 class="project-title">vivio.ch</h5>
-            </div>
-            <p class="card-text">İsviçre'nin Aargau kantonundaki tarihi kasabası Mellingen'da, İtalyan restoranı için, flip menü kartı ve masa rezervasyon formu içeren ağır restoran tanıtım sitesi.</p>
-            <a href="https://vivio.ch" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
+        <div class="svc"><span class="plus">+</span><span class="ix">02</span>
+          <h3>Restoran & QR menü</h3>
+          <p>Menüden siparişe, restoranın dijital tarafı.</p>
+          <ul><li>QR menü ve el ilanı QR kodları</li><li>Online sipariş sistemleri</li><li>Flip menü kartı</li><li>Masa rezervasyon formu</li></ul>
         </div>
-
-        <!-- 3. deinpizzeria.de -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=deinpizzeria.de" alt="icon" class="site-icon">
-              <h5 class="project-title">deinpizzeria.de</h5>
-            </div>
-            <p class="card-text">Almanya'da faaliyet gösteren pizza restoranı için sipariş sitesi.</p>
-            <a href="https://deinpizzeria.de" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
+        <div class="svc"><span class="plus">+</span><span class="ix">03</span>
+          <h3>Teknik destek</h3>
+          <p>Yerinde veya uzaktan, bilgisayar ve yazıcı sorunları.</p>
+          <ul><li>PC / laptop bakım ve onarım</li><li>Yazıcı ve toner işleri</li><li>AnyDesk / TeamViewer ile uzaktan destek</li><li>Windows ve Linux kurulumu</li></ul>
         </div>
-
-        <!-- 4. jaegerstuebli-binningen.ch -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=jaegerstuebli-binningen.ch" alt="icon" class="site-icon">
-              <h5 class="project-title">jaegerstuebli-binningen.ch</h5>
-            </div>
-            <p class="card-text">İsviçre'deki asırlık bir restoran için, flip menü kartı ve masa rezervasyon formu içeren ağır restoran tanıtım sitesi.</p>
-            <a href="https://jaegerstuebli-binningen.ch" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
+        <div class="svc"><span class="plus">+</span><span class="ix">04</span>
+          <h3>Ağ & güvenlik kamerası</h3>
+          <p>Ofis ve dükkânlar için kablolama, Wi-Fi ve kamera.</p>
+          <ul><li>LAN kablolama, switch / router kurulumu</li><li>Wi-Fi kapsama çözümleri</li><li>IP kamera, NVR / DVR kurulumu</li><li>Telefondan kamera izleme</li></ul>
         </div>
-
-        <!-- 5. testarosa.ch -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=testarosa.ch" alt="icon" class="site-icon">
-              <h5 class="project-title">testarosa.ch</h5>
-            </div>
-            <p class="card-text">İsviçre'deki bir diğer pizzeria için Online Sipariş Sitesi.</p>
-            <a href="https://testarosa.ch" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
+        <div class="svc"><span class="plus">+</span><span class="ix">05</span>
+          <h3>Sunucu & bakım</h3>
+          <p>Siteniz kurulduktan sonra da ayakta ve güncel kalsın.</p>
+          <ul><li>Domain, hosting ve kurumsal e-posta</li><li>Linux sunucu, cPanel / WHM yönetimi</li><li>Yedekleme, SSL ve güncellemeler</li><li>Aylık bakım paketi</li></ul>
         </div>
-
-        <!-- 6. loewengasthaus.ch -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="350">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=loewengasthaus.ch" alt="icon" class="site-icon">
-              <h5 class="project-title">loewengasthaus.ch</h5>
-            </div>
-            <p class="card-text">İsviçre'deki bir diğer meşhur restoran için, flip menü kartı ve masa rezervasyon formu içeren ağır restoran tanıtım sitesi.</p>
-            <a href="https://loewengasthaus.ch" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 7. kaptansuitotel.com -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=kaptansuitotel.com" alt="icon" class="site-icon">
-              <h5 class="project-title">kaptansuitotel.com</h5>
-            </div>
-            <p class="card-text">Mersin Taşucu'nda daha çok Ruslar tarafından tercih edilen otel için çok dilli tanıtım sitesi. Hazır rezervasyon sistemi entegre.</p>
-            <a href="https://kaptansuitotel.com" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 8. goneninsaat.com.tr -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="450">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=goneninsaat.com.tr" alt="icon" class="site-icon">
-              <h5 class="project-title">goneninsaat.com.tr</h5>
-            </div>
-            <p class="card-text">Mersin Silifke'de tercih edilen, inşaat malz. showroom'una sahip inşaat proje şirketi için tanıtım sitesi.</p>
-            <a href="https://goneninsaat.com.tr" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 9. qr724.com.tr -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=qr724.com.tr" alt="icon" class="site-icon">
-              <h5 class="project-title">qr724.com.tr</h5>
-            </div>
-            <p class="card-text">Websitesi olmayan restoranlar için QR menü ve el ilanlarındaki yönlendirme isteyen QR kodları için platform.</p>
-            <a href="https://qr724.com.tr" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 10. dortyologrenciyurdu.com -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="550">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=dortyologrenciyurdu.com" alt="icon" class="site-icon">
-              <h5 class="project-title">dortyologrenciyurdu.com</h5>
-            </div>
-            <p class="card-text">Öğrencilere yardım derneği için tanıtım websitesi.</p>
-            <a href="https://dortyologrenciyurdu.com" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 11. narcicegianaokulu.net.tr -->
-        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
-          <div class="glass-card">
-            <div class="project-header">
-              <img src="https://www.google.com/s2/favicons?domain=narcicegianaokulu.net.tr" alt="icon" class="site-icon">
-              <h5 class="project-title">narcicegianaokulu.net.tr</h5>
-            </div>
-            <p class="card-text">Bir anaokulu için tanıtım sitesi.</p>
-            <a href="https://narcicegianaokulu.net.tr" target="_blank" class="project-link">
-              Siteyi Gör <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Bölüm 4: İletişim -->
-  <section id="contact" class="py-5 mb-5">
-    <div class="container">
-      <div class="text-center mb-5" data-aos="fade-up">
-        <h2 class="section-title">İletişime Geç</h2>
-        <p class="text-white-50">Projeleriniz için benimle irtibata geçebilirsiniz.</p>
-      </div>
-      
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="row g-3">
-            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
-              <a href="tel:+905372799805" class="contact-btn">
-                <i class="fa-solid fa-phone fa-lg"></i>
-                <span>+90 537 279 98 05</span>
-              </a>
-            </div>
-            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="200">
-              <a href="https://wa.me/905372799805" class="contact-btn">
-                <i class="fa-brands fa-whatsapp fa-lg"></i>
-                <span>WhatsApp'tan Yaz</span>
-              </a>
-            </div>
-            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
-              <a href="mailto:mail@kamilunal.com" class="contact-btn">
-                <i class="fa-solid fa-envelope fa-lg"></i>
-                <span>mail@kamilunal.com</span>
-              </a>
-            </div>
-            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="400">
-              <a href="http://kamilunal.com" class="contact-btn">
-                <i class="fa-solid fa-globe fa-lg"></i>
-                <span>kamilunal.com</span>
-              </a>
-            </div>
-          </div>
+        <div class="svc new"><span class="plus">+</span><span class="ix">06</span>
+          <h3>Drone çekimi</h3>
+          <p>SHGM İHA Ticari 1 sertifikalı havadan çekim.</p>
+          <ul><li>Otel ve tesis tanıtım çekimleri</li><li>İnşaat ilerleme takibi</li><li>Arsa ve emlak ilanları için görüntü</li><li>Tesis güvenlik gözetimi</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="py-4 text-center text-white-50" style="border-top: 1px solid var(--glass-border);">
-    <div class="container">
-      <small>&copy; 2024 Kamil Ünal. Tüm hakları saklıdır.</small>
-    </div>
-  </footer>
+  <section id="projeler">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="num">02 — Seçilmiş işler</p>
+          <h2>Yaptığım <em>işler.</em></h2>
+        </div>
+        <p>Türkiye, İsviçre ve Almanya'da yayında olan siteler ve sistemler.</p>
+      </div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- AOS JS -->
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init({
-      duration: 800,
-      once: true
-    });
-  </script>
+      <div class="projects">
+        <article class="proj">
+          <div class="tags"><span class="tag c">Otel</span><span class="tag">Mersin · Taşucu</span></div>
+          <h3>kaptansuitotel.com</h3>
+          <dl>
+            <dt>İhtiyaç</dt><dd>Çoğunlukla yabancı misafir ağırlayan bir otel için kendini anlatan bir site.</dd>
+            <dt>Yapılan</dt><dd>Çok dilli tanıtım sitesi, entegre rezervasyon sistemi.</dd>
+          </dl>
+          <a class="go" href="https://kaptansuitotel.com" target="_blank" rel="noopener">Siteye git →</a>
+        </article>
+        <article class="proj">
+          <div class="tags"><span class="tag c">Restoran</span><span class="tag">İsviçre · Binningen</span></div>
+          <h3>jaegerstuebli-binningen.ch</h3>
+          <dl>
+            <dt>İhtiyaç</dt><dd>Yüz yıllık bir restoranın menüsünü ve rezervasyonunu dijitale taşımak.</dd>
+            <dt>Yapılan</dt><dd>Tanıtım sitesi, flip menü kartı ve masa rezervasyon formu.</dd>
+          </dl>
+          <a class="go" href="https://jaegerstuebli-binningen.ch" target="_blank" rel="noopener">Siteye git →</a>
+        </article>
+        <article class="proj">
+          <div class="tags"><span class="tag c">Platform</span><span class="tag">Türkiye</span></div>
+          <h3>qr724.com.tr</h3>
+          <dl>
+            <dt>İhtiyaç</dt><dd>Web sitesi olmayan restoranların da QR menüsü olsun.</dd>
+            <dt>Yapılan</dt><dd>QR menü ve el ilanı yönlendirmeleri için platform.</dd>
+          </dl>
+          <a class="go" href="https://qr724.com.tr" target="_blank" rel="noopener">Siteye git →</a>
+        </article>
+        <article class="proj">
+          <div class="tags"><span class="tag c">Restoran</span><span class="tag">Türkiye</span></div>
+          <h3>sefkursunrestoran.com</h3>
+          <dl>
+            <dt>İhtiyaç</dt><dd>Telefonla gelen siparişleri internete taşımak.</dd>
+            <dt>Yapılan</dt><dd>Online sipariş sitesi.</dd>
+          </dl>
+          <a class="go" href="https://sefkursunrestoran.com" target="_blank" rel="noopener">Siteye git →</a>
+        </article>
+      </div>
+      <div class="more"><a href="projeler.html" class="btn btn-line">Tüm projeler (11) →</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="num">03 — Süreç</p>
+          <h2>Sürprizsiz, <em>dört adımda.</em></h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Tanışma</h3><p>Ne istediğini dinlerim. Ücretsiz, bağlayıcı değil.</p></div>
+        <div class="step"><b>02</b><h3>Teklif</h3><p>Ne yapılacağı, ne kadar süreceği ve fiyatı yazılı olarak.</p></div>
+        <div class="step"><b>03</b><h3>Yapım</h3><p>Ara ara önizleme gönderirim, değişiklikleri birlikte yaparız.</p></div>
+        <div class="step"><b>04</b><h3>Yayın & destek</h3><p>Yayına alırım, sonrasında da yanında olurum.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="cta">
+    <div class="wrap">
+      <p class="num">04 — İletişim</p>
+      <h2>Bir fikrin mi var?<br><em>Yaz, konuşalım.</em></h2>
+      <div class="btns">
+        <a href="https://wa.me/905372799805" class="btn btn-mint">WhatsApp'tan yaz</a>
+        <a href="tel:+905372799805" class="btn btn-line">Ara</a>
+      </div>
+      <div class="contact-row">
+        <a href="tel:+905372799805">+90 537 279 98 05</a>
+        <a href="mailto:mail@kamilunal.com">mail@kamilunal.com</a>
+        <a href="https://github.com/kamilunall" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Kamil Ünal</span>
+    <span>Web · Yazılım · BT · Drone</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Hizmet kartlarını aç/kapat
+  document.querySelectorAll('.svc').forEach(function (c) {
+    c.addEventListener('click', function () { c.classList.toggle('open'); });
+  });
+  // Mobil menü
+  var nav = document.getElementById('nav');
+  document.getElementById('menuBtn').addEventListener('click', function () { nav.classList.toggle('show'); });
+  nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('show'); }); });
+  // Tema
+  var root = document.documentElement, d = document.getElementById('t-dark'), l = document.getElementById('t-light');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    d.classList.toggle('on', t === 'dark'); l.classList.toggle('on', t === 'light');
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  try { var saved = localStorage.getItem('theme'); if (saved) setTheme(saved); } catch (e) {}
+  d.addEventListener('click', function () { setTheme('dark'); });
+  l.addEventListener('click', function () { setTheme('light'); });
+</script>
 </body>
 </html>
