@@ -11,7 +11,7 @@ Bu dalda (`yeni-tasarim`) çalışılır; canlı site `main` dalındadır ve bit
 - [x] **hakkimda.html** — Hazır. Fotoğraflar bekleniyor: `img/hakkimda-bogaz.jpg` (ana) ve `img/hakkimda-vapur.jpg` (ikinci). Dosya yokken yerine "Fotoğraf eklenecek" kutusu görünür.
 - [x] **cv.html** — Hazır. Bekleyenler: `img/vesikalik.jpg` (yoksa "KÜ" baş harfleri görünür), kök dizinde `KamilUnalCV.pdf`, "Hacktirgit" yazımının kontrolü.
 - [x] **projeler.html** — Hazır, 12 proje, filtreli. "İhtiyaç" satırı sadece ana sayfada metni olan 4 projede var; diğer 8 proje için Kamil metin verirse eklenecek.
-- [ ] **blog.html** ve `bilgisayar-bilgileri/` altındaki yazılar — İçerik aynı kalacak, sadece yeni tasarıma uyarlanacak
+- [x] **blog.html** ve `bilgisayar-bilgileri/` altındaki yazılar — Yeni tasarıma uyarlandı, metin birebir aynı. Kökteki eski kopyalar (`donanim-ariza-tespiti.html` vb.) artık `bilgisayar-bilgileri/` sürümüne yönlendiriyor.
 - [ ] **QR/index.html** — Kartvizitteki QR buraya yönlendiriyor olabilir; çalışır durumda kalmalı, adresi değişmemeli
 - [ ] **CNAME** — Dokunma (GitHub Pages alan adı ayarı)
 - [x] Ortak CSS'i `assets/style.css` dosyasına ayır, tüm sayfalar bunu kullansın. Ortak JS (yıl, mobil menü, tema) `assets/site.js` içinde.
