@@ -55,6 +55,7 @@ Kamil fotoğrafları `img/` klasörüne koyacak:
 - Telefon / WhatsApp: **+90 537 279 98 05** (`https://wa.me/905372799805`)
 - E-posta: **kamilunal29@gmail.com** (karar verildi)
 - GitHub: https://github.com/kamilunall
+- Sosyal medya (tüm sayfaların alt bilgisinde): LinkedIn, Instagram, X, Threads, Facebook — kullanıcı adı `kaamilderler`
 - Konum: Mersin / Adana
 
 ---
