@@ -8,13 +8,13 @@ Bu dalda (`yeni-tasarim`) çalışılır; canlı site `main` dalındadır ve bit
 ## 1. Durum
 
 - [x] **index.html** — Yeni ana sayfa taslağı hazır (Kamil beğendi). Tasarımın referansı budur.
-- [ ] **hakkimda.html** — Metin aşağıda hazır (Bölüm 5)
+- [x] **hakkimda.html** — Hazır. Fotoğraflar bekleniyor: `img/hakkimda-bogaz.jpg` (ana) ve `img/hakkimda-vapur.jpg` (ikinci). Dosya yokken yerine "Fotoğraf eklenecek" kutusu görünür.
 - [ ] **cv.html** — Metin aşağıda hazır (Bölüm 6)
 - [ ] **projeler.html** — Tüm projeler, filtreli (Bölüm 7)
 - [ ] **blog.html** ve `bilgisayar-bilgileri/` altındaki yazılar — İçerik aynı kalacak, sadece yeni tasarıma uyarlanacak
 - [ ] **QR/index.html** — Kartvizitteki QR buraya yönlendiriyor olabilir; çalışır durumda kalmalı, adresi değişmemeli
 - [ ] **CNAME** — Dokunma (GitHub Pages alan adı ayarı)
-- [ ] Ortak CSS'i `assets/style.css` dosyasına ayır (şu an index.html içinde gömülü), tüm sayfalar bunu kullansın
+- [x] Ortak CSS'i `assets/style.css` dosyasına ayır, tüm sayfalar bunu kullansın. Ortak JS (yıl, mobil menü, tema) `assets/site.js` içinde.
 - [ ] Son kontrol: tüm linkler, mobil görünüm, açık/koyu tema, menü
 
 ---
@@ -53,7 +53,7 @@ Kamil fotoğrafları `img/` klasörüne koyacak:
 ## 4. İletişim bilgileri
 
 - Telefon / WhatsApp: **+90 537 279 98 05** (`https://wa.me/905372799805`)
-- E-posta: **mail@kamilunal.com** (karar bekliyor: bu mu, yoksa kamilunal29@gmail.com mu — Kamil'e sor)
+- E-posta: **kamilunal29@gmail.com** (karar verildi)
 - GitHub: https://github.com/kamilunall
 - Konum: Mersin / Adana
 
