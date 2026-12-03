@@ -10,7 +10,7 @@ Bu dalda (`yeni-tasarim`) çalışılır; canlı site `main` dalındadır ve bit
 - [x] **index.html** — Yeni ana sayfa taslağı hazır (Kamil beğendi). Tasarımın referansı budur.
 - [x] **hakkimda.html** — Hazır. Fotoğraflar bekleniyor: `img/hakkimda-bogaz.jpg` (ana) ve `img/hakkimda-vapur.jpg` (ikinci). Dosya yokken yerine "Fotoğraf eklenecek" kutusu görünür.
 - [x] **cv.html** — Hazır. Bekleyenler: `img/vesikalik.jpg` (yoksa "KÜ" baş harfleri görünür), kök dizinde `KamilUnalCV.pdf`, "Hacktirgit" yazımının kontrolü.
-- [x] **projeler.html** — Hazır, 11 proje, filtreli. "İhtiyaç" satırı sadece ana sayfada metni olan 4 projede var; diğer 7 proje için Kamil metin verirse eklenecek.
+- [x] **projeler.html** — Hazır, 12 proje, filtreli. "İhtiyaç" satırı sadece ana sayfada metni olan 4 projede var; diğer 8 proje için Kamil metin verirse eklenecek.
 - [ ] **blog.html** ve `bilgisayar-bilgileri/` altındaki yazılar — İçerik aynı kalacak, sadece yeni tasarıma uyarlanacak
 - [ ] **QR/index.html** — Kartvizitteki QR buraya yönlendiriyor olabilir; çalışır durumda kalmalı, adresi değişmemeli
 - [ ] **CNAME** — Dokunma (GitHub Pages alan adı ayarı)
@@ -153,6 +153,7 @@ Kart düzeni ana sayfadakiyle aynı: etiketler (sektör + ülke/şehir), alan ad
 | loewengasthaus.ch | Restoran | İsviçre | Tanınmış restoran; flip menü kartı, masa rezervasyon formu |
 | testarosa.ch | Restoran | İsviçre | Pizzeria için online sipariş sitesi |
 | deinpizzeria.de | Restoran | Almanya | Pizza restoranı için sipariş sitesi |
+| barbarossa-foodworld.ch | Restoran | İsviçre · Villigen | Pizza restoranı; menü, masa rezervasyon formu, online siparişe yönlendirme |
 
 Not: İsviçre projeleri bilinçli olarak listede (büyük işler yapıldığı görünsün diye).
 Proje görselleri: Şimdilik görselsiz, sade kartlar. İleride her sitenin ekran görüntüsü eklenebilir.
