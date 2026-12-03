@@ -146,3 +146,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .photos{flex-direction:column}
   .page-head{padding:56px 0 40px}
 }
+
+/* CV */
+.cv-head{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:88px 0 72px}
+.cv-head .role{font-size:19px;color:var(--muted);margin:22px 0 32px;max-width:640px}
+.avatar{width:210px;height:210px;border-radius:50%;overflow:hidden;position:relative;background:var(--card);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.avatar::before{content:"KÜ";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:54px;color:var(--line)}
+.cv-sec .wrap{display:grid;grid-template-columns:280px 1fr;gap:48px}
+.cv-sec{padding:72px 0}
+.cv-sec h2{font-size:clamp(26px,3vw,38px)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row .when{color:var(--muted);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:4px}
+.row h3{font-weight:900;font-size:20px;text-transform:uppercase;line-height:1.2}
+.row .at{color:var(--mint);font-weight:700;font-size:15px;margin:4px 0 8px}
+.row p{color:var(--muted);font-size:15px}
+.row.compact{padding:14px 0}
+.row.compact h3{font-size:16px;font-weight:800;text-transform:none}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills .tag{font-size:12px;padding:7px 11px;color:var(--fg)}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line)}
+.langs div{padding:20px;border-right:1px solid var(--line)}
+.langs div:last-child{border-right:0}
+.langs b{display:block;font-weight:900;font-size:22px;text-transform:uppercase}
+.langs span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px;font-style:italic;margin-top:28px}
+
+@media (max-width:980px){
+  .cv-sec .wrap{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:760px){
+  .cv-head{grid-template-columns:1fr;padding:56px 0 48px}
+  .cv-head .avatar{order:-1;width:150px;height:150px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .langs{grid-template-columns:1fr}
+  .langs div{border-right:0;border-bottom:1px solid var(--line)}
+  .langs div:last-child{border-bottom:0}
+}

@@ -9,7 +9,7 @@ Bu dalda (`yeni-tasarim`) çalışılır; canlı site `main` dalındadır ve bit
 
 - [x] **index.html** — Yeni ana sayfa taslağı hazır (Kamil beğendi). Tasarımın referansı budur.
 - [x] **hakkimda.html** — Hazır. Fotoğraflar bekleniyor: `img/hakkimda-bogaz.jpg` (ana) ve `img/hakkimda-vapur.jpg` (ikinci). Dosya yokken yerine "Fotoğraf eklenecek" kutusu görünür.
-- [ ] **cv.html** — Metin aşağıda hazır (Bölüm 6)
+- [x] **cv.html** — Hazır. Bekleyenler: `img/vesikalik.jpg` (yoksa "KÜ" baş harfleri görünür), kök dizinde `KamilUnalCV.pdf`, "Hacktirgit" yazımının kontrolü.
 - [ ] **projeler.html** — Tüm projeler, filtreli (Bölüm 7)
 - [ ] **blog.html** ve `bilgisayar-bilgileri/` altındaki yazılar — İçerik aynı kalacak, sadece yeni tasarıma uyarlanacak
 - [ ] **QR/index.html** — Kartvizitteki QR buraya yönlendiriyor olabilir; çalışır durumda kalmalı, adresi değişmemeli
@@ -115,7 +115,7 @@ Sayfada "CV'yi PDF olarak indir" butonu olsun (PDF dosyası Kamil'den gelecek: `
 | 2019 | MIS (YBS) Buluşması, Adana |
 | — | SHGM İHA Ticari 1 Pilot Sertifikası |
 
-(Açık karar: GDG ve MIS buluşmaları ayrı bir "Etkinlikler" başlığına mı alınsın, aynı listede mi kalsın — Kamil'e sor.)
+(Karar: GDG ve MIS buluşmaları CV sayfasında ayrı "Etkinlikler" başlığında.)
 
 ### Teknik Beceriler
 
