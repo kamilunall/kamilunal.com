@@ -184,3 +184,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .langs div{border-right:0;border-bottom:1px solid var(--line)}
   .langs div:last-child{border-bottom:0}
 }
+
+/* Projeler */
+.proj h3{overflow-wrap:anywhere}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);font:900 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;cursor:pointer;transition:color .15s,border-color .15s}
+.filters button:hover{color:var(--fg);border-color:var(--fg)}
+.filters button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filters button span{opacity:.55;margin-left:6px}
+.proj[hidden]{display:none}
+.projects-page{padding-bottom:96px}

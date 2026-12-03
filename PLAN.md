@@ -10,7 +10,7 @@ Bu dalda (`yeni-tasarim`) çalışılır; canlı site `main` dalındadır ve bit
 - [x] **index.html** — Yeni ana sayfa taslağı hazır (Kamil beğendi). Tasarımın referansı budur.
 - [x] **hakkimda.html** — Hazır. Fotoğraflar bekleniyor: `img/hakkimda-bogaz.jpg` (ana) ve `img/hakkimda-vapur.jpg` (ikinci). Dosya yokken yerine "Fotoğraf eklenecek" kutusu görünür.
 - [x] **cv.html** — Hazır. Bekleyenler: `img/vesikalik.jpg` (yoksa "KÜ" baş harfleri görünür), kök dizinde `KamilUnalCV.pdf`, "Hacktirgit" yazımının kontrolü.
-- [ ] **projeler.html** — Tüm projeler, filtreli (Bölüm 7)
+- [x] **projeler.html** — Hazır, 11 proje, filtreli. "İhtiyaç" satırı sadece ana sayfada metni olan 4 projede var; diğer 7 proje için Kamil metin verirse eklenecek.
 - [ ] **blog.html** ve `bilgisayar-bilgileri/` altındaki yazılar — İçerik aynı kalacak, sadece yeni tasarıma uyarlanacak
 - [ ] **QR/index.html** — Kartvizitteki QR buraya yönlendiriyor olabilir; çalışır durumda kalmalı, adresi değişmemeli
 - [ ] **CNAME** — Dokunma (GitHub Pages alan adı ayarı)
