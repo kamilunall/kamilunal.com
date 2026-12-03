@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll): bu dosyalar sitede yayınlanmaz
+exclude:
+  - PLAN.md
