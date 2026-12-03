@@ -166,3 +166,4 @@ Proje görselleri: Şimdilik görselsiz, sade kartlar. İleride her sitenin ekra
 - Hizmet paketleri ve fiyatlar (Başlangıç / İşletme / Bakım) — Kamil fiyat göstermek isteyip istemediğine karar verecek
 - Ücretsiz "siteni test et" aracı
 - Proje ekran görüntüleri
+- Bilgisayar Bilgileri (blog) bölümüne yeni yazılar eklenecek. Yeni yazı: `bilgisayar-bilgileri/` altında mevcut yazılardan biri kopyalanıp içerik değiştirilir, `blog.html`e kartı eklenir.
